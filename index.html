@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Agendamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="header-left">
+        <h1>Agenda <span>Pro</span></h1>
+        <p class="subtitle">Sistema de agendamentos</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-val" id="totalHoje">0</span>
+          <span class="stat-label">hoje</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val" id="totalGeral">0</span>
+          <span class="stat-label">total</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="form-section">
+      <p class="section-title">Novo agendamento</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nome">Nome do Cliente</label>
+          <input type="text" id="nome" placeholder="Ex: João Silva">
+        </div>
+        <div class="form-group">
+          <label for="servico">Serviço</label>
+          <select id="servico">
+            <option value="">Selecione...</option>
+            <option value="Corte de cabelo">Corte de cabelo</option>
+            <option value="Barba">Barba</option>
+            <option value="Manicure">Manicure</option>
+            <option value="Pedicure">Pedicure</option>
+            <option value="Coloração">Coloração</option>
+            <option value="Consulta">Consulta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="data">Data</label>
+          <input type="date" id="data">
+        </div>
+        <div class="form-group">
+          <label for="horario">Horário</label>
+          <input type="time" id="horario">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="btnAgendar" onclick="adicionarAgendamento()">+ Adicionar</button>
+        <p id="mensagem" class="mensagem"></p>
+      </div>
+    </section>
+
+    <section class="busca-section">
+      <span class="busca-icon">🔍</span>
+      <input type="text" id="busca" placeholder="Buscar por nome ou serviço..." oninput="buscarAgendamentos()">
+    </section>
+
+    <section>
+      <div class="lista-header">
+        <h2>Agendamentos</h2>
+        <span id="contador" class="contador">0</span>
+      </div>
+      <div id="listaAgendamentos" class="lista"></div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
